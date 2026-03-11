@@ -1,0 +1,171 @@
+services:
+  velocity:
+    image: itzg/bungeecord
+    container_name: hw_velocity
+    environment:
+      TYPE: VELOCITY
+      EULA: "TRUE"
+      TZ: ${TIMEZONE:-Europe/Moscow}
+      INIT_MEMORY: ${MEMORY_PROXY:-512M}
+      MAX_MEMORY: ${MEMORY_PROXY:-512M}
+      ENABLE_RCON: "false"
+      ENABLE_QUERY: "false"
+      VELOCITY_PLUGINS: |
+        https://github.com/Elytrium/LimboFilter/releases/latest/download/LimboFilter.jar
+        https://download.luckperms.net/1543/velocity/LuckPerms-Velocity.jar
+    ports:
+      - "25565:25577"
+    volumes:
+      - ./data/velocity:/server
+    depends_on:
+      - lobby
+      - survival
+      - events
+      - anarchy1
+    restart: unless-stopped
+    networks:
+      - hw_net
+
+  lobby:
+    image: itzg/minecraft-server
+    container_name: hw_lobby
+    environment:
+      EULA: "TRUE"
+      TYPE: PAPER
+      VERSION: "1.20.4"
+      TZ: ${TIMEZONE:-Europe/Moscow}
+      INIT_MEMORY: ${MEMORY_LOBBY:-2G}
+      MAX_MEMORY: ${MEMORY_LOBBY:-2G}
+      ONLINE_MODE: "FALSE"
+      ENABLE_ROLLING_LOGS: "true"
+      USE_AIKAR_FLAGS: "true"
+      SERVER_PORT: 25565
+      COPY_CONFIG_DEST: /data
+      VELOCITY_ENABLED: "true"
+      VELOCITY_SECRET: ${VELOCITY_FORWARDING_SECRET}
+      PLUGINS: |
+        https://github.com/ViaVersion/ViaVersion/releases/latest/download/ViaVersion.jar
+        https://github.com/ViaVersion/ViaBackwards/releases/latest/download/ViaBackwards.jar
+        https://github.com/ViaVersion/ViaRewind/releases/latest/download/ViaRewind.jar
+        https://github.com/Multiverse/Multiverse-Core/releases/latest/download/multiverse-core.jar
+        https://github.com/Multiverse/Multiverse-Portals/releases/latest/download/multiverse-portals.jar
+        https://github.com/AuthMe/AuthMeReloaded/releases/latest/download/AuthMe-5.6.0.jar
+        https://download.luckperms.net/1543/bukkit/loader/LuckPerms-Bukkit-5.4.153.jar
+    volumes:
+      - ./data/lobby:/data
+      - ./templates/lobby:/extras:ro
+    restart: unless-stopped
+    networks:
+      - hw_net
+
+  survival:
+    image: itzg/minecraft-server
+    container_name: hw_survival
+    environment:
+      EULA: "TRUE"
+      TYPE: PAPER
+      VERSION: "1.20.4"
+      TZ: ${TIMEZONE:-Europe/Moscow}
+      INIT_MEMORY: ${MEMORY_SURVIVAL:-3G}
+      MAX_MEMORY: ${MEMORY_SURVIVAL:-3G}
+      ONLINE_MODE: "FALSE"
+      ENABLE_ROLLING_LOGS: "true"
+      USE_AIKAR_FLAGS: "true"
+      SERVER_PORT: 25565
+      COPY_CONFIG_DEST: /data
+      LEVEL: holy_survival
+      DIFFICULTY: hard
+      MODE: survival
+      PVP: "true"
+      VELOCITY_ENABLED: "true"
+      VELOCITY_SECRET: ${VELOCITY_FORWARDING_SECRET}
+      PLUGINS: |
+        https://github.com/ViaVersion/ViaVersion/releases/latest/download/ViaVersion.jar
+        https://github.com/ViaVersion/ViaBackwards/releases/latest/download/ViaBackwards.jar
+        https://github.com/ViaVersion/ViaRewind/releases/latest/download/ViaRewind.jar
+        https://github.com/Multiverse/Multiverse-Core/releases/latest/download/multiverse-core.jar
+        https://download.luckperms.net/1543/bukkit/loader/LuckPerms-Bukkit-5.4.153.jar
+        https://github.com/EssentialsX/Essentials/releases/latest/download/EssentialsX-2.21.0.jar
+        https://github.com/EssentialsX/Essentials/releases/latest/download/EssentialsXChat-2.21.0.jar
+        https://github.com/EssentialsX/Essentials/releases/latest/download/EssentialsXSpawn-2.21.0.jar
+    volumes:
+      - ./data/survival:/data
+      - ./templates/survival:/extras:ro
+    restart: unless-stopped
+    networks:
+      - hw_net
+
+  events:
+    image: itzg/minecraft-server
+    container_name: hw_events
+    environment:
+      EULA: "TRUE"
+      TYPE: PAPER
+      VERSION: "1.20.4"
+      TZ: ${TIMEZONE:-Europe/Moscow}
+      INIT_MEMORY: ${MEMORY_EVENTS:-2G}
+      MAX_MEMORY: ${MEMORY_EVENTS:-2G}
+      ONLINE_MODE: "FALSE"
+      ENABLE_ROLLING_LOGS: "true"
+      USE_AIKAR_FLAGS: "true"
+      SERVER_PORT: 25565
+      COPY_CONFIG_DEST: /data
+      LEVEL: holy_events
+      DIFFICULTY: normal
+      MODE: adventure
+      PVP: "false"
+      VELOCITY_ENABLED: "true"
+      VELOCITY_SECRET: ${VELOCITY_FORWARDING_SECRET}
+      PLUGINS: |
+        https://github.com/ViaVersion/ViaVersion/releases/latest/download/ViaVersion.jar
+        https://github.com/ViaVersion/ViaBackwards/releases/latest/download/ViaBackwards.jar
+        https://github.com/ViaVersion/ViaRewind/releases/latest/download/ViaRewind.jar
+        https://github.com/Multiverse/Multiverse-Core/releases/latest/download/multiverse-core.jar
+        https://github.com/Multiverse/Multiverse-Inventories/releases/latest/download/multiverse-inventories.jar
+    volumes:
+      - ./data/events:/data
+      - ./templates/events:/extras:ro
+    restart: unless-stopped
+    networks:
+      - hw_net
+
+  anarchy1:
+    image: itzg/minecraft-server
+    container_name: hw_anarchy1
+    environment:
+      EULA: "TRUE"
+      TYPE: PAPER
+      VERSION: "1.20.4"
+      TZ: ${TIMEZONE:-Europe/Moscow}
+      INIT_MEMORY: ${MEMORY_SURVIVAL:-3G}
+      MAX_MEMORY: ${MEMORY_SURVIVAL:-3G}
+      ONLINE_MODE: "FALSE"
+      ENABLE_ROLLING_LOGS: "true"
+      USE_AIKAR_FLAGS: "true"
+      SERVER_PORT: 25565
+      COPY_CONFIG_DEST: /data
+      LEVEL: anarchy_spawn
+      DIFFICULTY: hard
+      MODE: survival
+      PVP: "true"
+      VELOCITY_ENABLED: "true"
+      VELOCITY_SECRET: ${VELOCITY_FORWARDING_SECRET}
+      PLUGINS: |
+        https://github.com/ViaVersion/ViaVersion/releases/latest/download/ViaVersion.jar
+        https://github.com/ViaVersion/ViaBackwards/releases/latest/download/ViaBackwards.jar
+        https://github.com/ViaVersion/ViaRewind/releases/latest/download/ViaRewind.jar
+        https://github.com/Multiverse/Multiverse-Core/releases/latest/download/multiverse-core.jar
+        https://github.com/Multiverse/Multiverse-Inventories/releases/latest/download/multiverse-inventories.jar
+        https://download.luckperms.net/1543/bukkit/loader/LuckPerms-Bukkit-5.4.153.jar
+        https://github.com/EssentialsX/Essentials/releases/latest/download/EssentialsX-2.21.0.jar
+        https://github.com/EssentialsX/Essentials/releases/latest/download/EssentialsXSpawn-2.21.0.jar
+    volumes:
+      - ./data/anarchy1:/data
+      - ./templates/anarchy1:/extras:ro
+    restart: unless-stopped
+    networks:
+      - hw_net
+
+networks:
+  hw_net:
+    driver: bridge

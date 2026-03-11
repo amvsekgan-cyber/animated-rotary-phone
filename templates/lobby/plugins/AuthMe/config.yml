@@ -1,0 +1,28 @@
+# Базовый стартовый конфиг AuthMe под flow register/login в хабе.
+DataSource:
+  backend: SQLITE
+  mySQLColumnNames:
+    ip: ip
+Settings:
+  sessions:
+    enabled: true
+    timeout: 10
+  registration:
+    enabled: true
+    force: true
+  restrictions:
+    allowCommands:
+      - /login
+      - /l
+      - /register
+      - /reg
+      - /captcha
+      - /helpop
+  security:
+    minPasswordLength: 6
+  applyBlindEffect: true
+  applyMovementLock: true
+  protectInventoryBeforeLogIn: true
+  forceSingleSession: true
+  # Капча перед регистрацией/логином
+  captcha: true

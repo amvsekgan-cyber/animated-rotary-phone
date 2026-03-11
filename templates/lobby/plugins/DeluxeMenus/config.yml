@@ -1,0 +1,17 @@
+gui_menus:
+  anarchy_selector:
+    menu_title: '&8Выбор анархии'
+    size: 27
+    open_command:
+      - anarchy
+      - anar
+    items:
+      anarchy1:
+        material: NETHERITE_SWORD
+        slot: 13
+        display_name: '&cАнархия #1'
+        lore:
+          - '&7Отдельный спавн-мир + обычные миры'
+          - '&eНажмите для входа'
+        left_click_commands:
+          - '[player] server anarchy1'
