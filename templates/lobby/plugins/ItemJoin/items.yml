@@ -1,0 +1,14 @@
+items:
+  anarchy_selector:
+    id: COMPASS
+    slot: 1
+    name: '&cВыбор Анархии'
+    lore:
+      - '&7Нажми, чтобы открыть меню режимов'
+    interact:
+      - 'player: anarchy'
+    itemflags:
+      - HIDE_ATTRIBUTES
+    triggers:
+      - join
+      - world-change
